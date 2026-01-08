@@ -1,0 +1,8 @@
+{
+  "name": "AR Campus Navigator",
+  "description": "An augmented reality campus navigation application providing detailed college information, outdoor map-based routing, and an immersive indoor AR navigation experience.",
+  "requestFramePermissions": [
+    "camera",
+    "geolocation"
+  ]
+}

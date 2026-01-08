@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AR Campus Navigator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'brand-primary': '#00529B',
+              'brand-secondary': '#00A4E4',
+              'brand-accent': '#FFC107',
+              'brand-light': '#F0F8FF',
+              'brand-dark': '#012A4A',
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-in-out',
+              'slide-in-up': 'slideInUp 0.5s ease-in-out',
+              'marching-ants': 'marchingAnts 2s linear infinite',
+              'gentle-pulse': 'gentlePulse 2s ease-in-out infinite',
+              'flow-path': 'flowPath 1.5s ease-out infinite',
+              'radar-ping': 'radarPing 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite',
+              'float': 'float 3s ease-in-out infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: 0 },
+                '100%': { opacity: 1 },
+              },
+              slideInUp: {
+                '0%': { transform: 'translateY(20px)', opacity: 0 },
+                '100%': { transform: 'translateY(0)', opacity: 1 },
+              },
+              marchingAnts: {
+                'to': { strokeDashoffset: -24 },
+              },
+              gentlePulse: {
+                '0%, 100%': { transform: 'scale(1)', opacity: 1 },
+                '50%': { transform: 'scale(1.1)', opacity: 0.9 },
+              },
+              flowPath: {
+                '0%': { transform: 'translateY(10px) scale(0.8)', opacity: '0' },
+                '50%': { opacity: '1' },
+                '100%': { transform: 'translateY(-20px) scale(1.2)', opacity: '0' },
+              },
+              radarPing: {
+                  '0%': { transform: 'scale(0.2)', opacity: '1' },
+                  '70%, 100%': { transform: 'scale(1)', opacity: '0' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-10px)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-brand-light">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
